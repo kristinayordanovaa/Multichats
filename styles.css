@@ -474,8 +474,29 @@ body {
 .storage-status:not(:empty) { position: fixed; bottom: 10px; left: 10px; right: 10px; padding: 12px; background: #fff4cc; color: #332700; z-index: 1003; }
 :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-.app-toolbar { position: fixed; top: 0; left: 0; right: 0; height: 44px; padding: 12px 116px 10px 12px; color: #d5ddff; }
+.app-toolbar {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 44px;
+    padding: 0 118px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
 .app-toolbar h1 { font-size: 1rem; }
+.playlist-link {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--link);
+    font-size: .875rem;
+    text-underline-offset: .18em;
+}
+@media (max-width: 420px) {
+    .settings-btn { width: 72px; right: 6px; }
+    .app-toolbar { padding: 0 86px 0 8px; gap: 8px; }
+}
 .container { padding-top: 44px; }
 
 /* Match the backing surface and inherited color scheme to each embed theme. */
